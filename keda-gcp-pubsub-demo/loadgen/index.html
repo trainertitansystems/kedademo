@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KEDA Pub/Sub Load Generator</title>
+</head>
+<body>
+  <h2>KEDA GCP Pub/Sub Demo</h2>
+
+  <label>Jobs:</label>
+  <input id="jobs" type="number" value="100" />
+
+  <button onclick="send()">Enqueue</button>
+
+  <script>
+    function send() {
+      const jobs = document.getElementById("jobs").value;
+      fetch(`/enqueue?jobs=${jobs}`, { method: "POST" });
+    }
+  </script>
+</body>
+</html>
+

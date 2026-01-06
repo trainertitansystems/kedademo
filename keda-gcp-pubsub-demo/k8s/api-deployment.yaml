@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pubsub-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pubsub-api
+  template:
+    metadata:
+      labels:
+        app: pubsub-api
+    spec:
+      containers:
+      - name: api
+        image: REGION-docker.pkg.dev/YOUR_PROJECT_ID/keda/pubsub-api:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: GCP_PROJECT
+          value: YOUR_PROJECT_ID
+        - name: TOPIC_ID
+          value: keda-demo-topic
+
